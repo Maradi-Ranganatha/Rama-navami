@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ram Navami Greeting</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #1a1a2e, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+}
+
+/* THANK YOU TEXT */
+#thankyou {
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: #00f7ff;
+    text-shadow: 0 0 20px #00f7ff;
+    animation: fadeOut 3s forwards;
+    padding: 10px;
+}
+
+/* MAIN CONTAINER */
+#main {
+    display: none;
+    transform-style: preserve-3d;
+    padding: 20px;
+}
+
+/* 3D TEXT */
+.text3d {
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    color: #ff9933;
+    text-shadow:
+        2px 2px 0 #ff6600,
+        4px 4px 0 #cc5200,
+        6px 6px 10px rgba(0,0,0,0.5);
+    word-wrap: break-word;
+}
+
+/* SUBTEXT */
+#main p {
+    color: white;
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+}
+
+
+
+/* FADE OUT */
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+/* APPEAR ANIMATION */
+@keyframes showUp {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotateX(90deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateX(0);
+    }
+}
+
+/* 📱 Mobile specific tweaks */
+@media (max-width: 480px) {
+    .text3d {
+        text-shadow:
+            1px 1px 0 #ff6600,
+            2px 2px 0 #cc5200,
+            4px 4px 8px rgba(0,0,0,0.5);
+    }
+}
+
+/* 💻 Large screens */
+@media (min-width: 1200px) {
+    .text3d {
+        font-size: 3.5rem;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="thankyou">🙏 Thank You Prajwal Anna 🙏</div>
+
+<div id="main">
+    <div class="text3d">🚩 Happy Shri Rama Navami 🚩</div>
+    
+</div>
+
+<script>
+setTimeout(() => {
+    document.getElementById("thankyou").style.display = "none";
+    const main = document.getElementById("main");
+    main.style.display = "block";
+    main.style.animation = "showUp 2s ease forwards, rotate3D 10s infinite linear";
+}, 3000);
+</script>
+
+</body>
+</html>
